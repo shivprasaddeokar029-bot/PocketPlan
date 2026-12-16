@@ -1,8 +1,13 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
 }
 
 android {
+
+    buildFeatures {
+        viewBinding = true
+    }
     namespace = "com.shivprasad.pocketplan"
     compileSdk {
         version = release(37)
@@ -32,13 +37,28 @@ android {
     }
 }
 
+
 dependencies {
+
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+
+    implementation("com.google.firebase:firebase-auth")
+
+    implementation("com.google.firebase:firebase-firestore")
+
+    implementation("com.google.android.material:material:1.12.0")
+
+    implementation("androidx.navigation:navigation-fragment-ktx:2.9.5")
+
+    implementation("androidx.navigation:navigation-ui-ktx:2.9.5")
+
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.material)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
 }
