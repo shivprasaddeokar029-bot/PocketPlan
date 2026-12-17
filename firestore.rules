@@ -1,0 +1,111 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users/{userId}/monthlyBudgets
+// Document ID: {monthId} (yyyy-MM)
+// Fields:
+//   - totalLimitPaise: int (required, > 0) - monthly budget total in paise
+//   - categoryLimits: map (required, keys subset of ['Food', 'Travel', 'Books', 'Fun', 'Other'], values int >= 0)
+//   - carriedInPaise: int (required, >= 0) - amount carried in from previous month in paise
+//
+// Collection: users/{userId}/expenses
+// Document ID: auto-generated
+// Fields:
+//   - amountPaise: int (required, > 0) - expense amount in paise
+//   - category: string (required, one of ['Food', 'Travel', 'Books', 'Fun', 'Other'])
+//   - date: timestamp (required) - expense date
+//   - note: string (required, <= 500 chars) - optional note text (may be empty string)
+//   - monthId: string (required, yyyy-MM) - month identifier derived from date
+//   - recurringRuleId: string | null (required, if string <= 128 chars)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidMonthId(monthId) {
+      return monthId is string && monthId.matches("^\\d{4}-(0[1-9]|1[0-2])$");
+    }
+
+    function isValidCategory(category) {
+      return category in ['Food', 'Travel', 'Books', 'Fun', 'Other'];
+    }
+
+    function isNonNegInt(value) {
+      return value is int && value >= 0;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidMonthlyBudget(data, monthId) {
+      let allowedCategories = ['Food', 'Travel', 'Books', 'Fun', 'Other'];
+      return isValidMonthId(monthId) &&
+        hasRequiredFields(['totalLimitPaise', 'categoryLimits', 'carriedInPaise']) &&
+        hasOnlyAllowedFields(['totalLimitPaise', 'categoryLimits', 'carriedInPaise']) &&
+        data.totalLimitPaise is int &&
+        data.totalLimitPaise > 0 &&
+        isNonNegInt(data.carriedInPaise) &&
+        data.categoryLimits is map &&
+        data.categoryLimits.keys().hasOnly(allowedCategories) &&
+        (!('Food' in data.categoryLimits) || isNonNegInt(data.categoryLimits.Food)) &&
+        (!('Travel' in data.categoryLimits) || isNonNegInt(data.categoryLimits.Travel)) &&
+        (!('Books' in data.categoryLimits) || isNonNegInt(data.categoryLimits.Books)) &&
+        (!('Fun' in data.categoryLimits) || isNonNegInt(data.categoryLimits.Fun)) &&
+        (!('Other' in data.categoryLimits) || isNonNegInt(data.categoryLimits.Other));
+    }
+
+    function isValidExpense(data) {
+      return hasRequiredFields(['amountPaise', 'category', 'date', 'note', 'monthId', 'recurringRuleId']) &&
+        hasOnlyAllowedFields(['amountPaise', 'category', 'date', 'note', 'monthId', 'recurringRuleId']) &&
+        data.amountPaise is int &&
+        data.amountPaise > 0 &&
+        isValidCategory(data.category) &&
+        data.date is timestamp &&
+        data.note is string &&
+        data.note.size() <= 500 &&
+        isValidMonthId(data.monthId) &&
+        (data.recurringRuleId == null || (data.recurringRuleId is string && data.recurringRuleId.size() <= 128));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId}/monthlyBudgets/{monthId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidMonthlyBudget(request.resource.data, monthId);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/expenses/{expenseId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidExpense(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+  }
+}
