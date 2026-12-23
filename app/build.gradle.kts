@@ -61,4 +61,9 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
+
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 }

@@ -24,7 +24,7 @@ class BudgetRepository {
         monthId: String,
         total: Long,
         limits: Map<String, Long>,
-        onSuccess: () -> Unit,
+        onSuccess: () -> Unit = {},
         onError: (Exception) -> Unit
     ) {
 
