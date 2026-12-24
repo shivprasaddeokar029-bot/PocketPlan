@@ -71,11 +71,23 @@ class BudgetSetupFragment : Fragment(R.layout.fragment_budget) {
             }
 
 
+            b.save.isEnabled = false
+
             repo.saveBudget(
                 currentMonthId(),
                 total,
-                CATEGORIES.zip(values).toMap()
-            ) { toast("Save failed: ${it.localizedMessage}") }
+                CATEGORIES.zip(values).toMap(),
+                onSuccess = {
+                    if (!isAdded || this.view == null) return@saveBudget
+                    toast("Budget saved")
+                    findNavController().popBackStack()
+                },
+                onError = {
+                    if (!isAdded || this.view == null) return@saveBudget
+                    b.save.isEnabled = true
+                    toast("Save failed: ${it.localizedMessage}")
+                }
+            )
         }
     }
 }
