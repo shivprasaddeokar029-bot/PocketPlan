@@ -23,13 +23,9 @@ class DashboardViewModel : ViewModel() {
         _month.value = shiftMonth(_month.value, -1)
     }
 
-    // Move to next month, but not beyond current month
+    // Move to next month
     fun next() {
-        val target = shiftMonth(_month.value, 1)
-
-        if (target <= currentMonthId()) {
-            _month.value = target
-        }
+        _month.value = shiftMonth(_month.value, 1)
     }
 
     // Get budget for selected month

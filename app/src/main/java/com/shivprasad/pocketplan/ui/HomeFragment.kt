@@ -13,7 +13,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.shivprasad.pocketplan.R
-import com.shivprasad.pocketplan.data.currentMonthId
 import com.shivprasad.pocketplan.data.formatRupees
 import com.shivprasad.pocketplan.data.monthLabel
 import com.shivprasad.pocketplan.databinding.FragmentHomeBinding
@@ -45,7 +44,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
 
         b.setBudget.setOnClickListener {
-            findNavController().navigate(R.id.toBudget)
+            val args = Bundle().apply {
+                putString("monthId", vm.month.value)
+            }
+            findNavController().navigate(R.id.toBudget, args)
         }
 
         b.logout.setOnClickListener {
@@ -59,8 +61,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     vm.month.collect { monthId ->
-                        b.monthText.text = monthLabel(monthId)
-                        b.nextMonthButton.isEnabled = monthId < currentMonthId()
+                        val label = monthLabel(monthId)
+                        b.monthText.text = label
+                        b.setBudget.text = "Set budget for $label"
                     }
                 }
 
