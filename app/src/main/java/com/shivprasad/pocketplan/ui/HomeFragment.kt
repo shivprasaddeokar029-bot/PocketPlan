@@ -87,6 +87,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                             row.categoryProgress.progressTintList = ColorStateList.valueOf(
                                 if (progress.overspent) red else green,
                             )
+                            if (progress.overspent) {
+                                row.categoryStatus.text =
+                                    "Overspent by ${formatRupees(-progress.remainingPaise)}"
+                                row.categoryStatus.visibility = View.VISIBLE
+                            } else {
+                                row.categoryStatus.visibility = View.GONE
+                            }
                             b.categoryProgressContainer.addView(row.root)
                         }
                     }

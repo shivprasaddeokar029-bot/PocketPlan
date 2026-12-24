@@ -7,6 +7,10 @@ data class CategoryProgress(
     val spentPaise: Long,
     val limitPaise: Long
 ) {
+    // Remaining amount for the category (negative when overspent)
+    val remainingPaise: Long
+        get() = limitPaise - spentPaise
+
     // Checks whether spending is above the limit
     val overspent: Boolean
         get() = spentPaise > limitPaise

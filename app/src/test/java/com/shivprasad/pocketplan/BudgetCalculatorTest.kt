@@ -70,6 +70,7 @@ class BudgetCalculatorTest {
         }
 
         assertEquals(100, travel.percent)
+        assertEquals(-30000L, travel.remainingPaise)
         assertTrue(travel.overspent)
     }
 
