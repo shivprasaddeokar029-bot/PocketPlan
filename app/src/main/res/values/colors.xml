@@ -2,4 +2,43 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand Palette: Purple + Blue -->
+    <color name="pp_primary">#5B2EFF</color>
+    <color name="pp_primary_dark">#3D1BB8</color>
+    <color name="pp_primary_soft">#EFE9FF</color>
+    <color name="pp_secondary">#2979FF</color>
+    <color name="pp_secondary_soft">#E6F0FF</color>
+
+    <!-- Semantic Colors -->
+    <color name="pp_teal">#00BFA6</color>
+    <color name="pp_teal_dark">#00897B</color>
+    <color name="pp_teal_soft">#E0F7F4</color>
+    <color name="pp_warning">#FF8F00</color>
+    <color name="pp_warning_soft">#FFF3E0</color>
+    <color name="pp_danger">#E53935</color>
+    <color name="pp_danger_soft">#FFEBEE</color>
+
+    <!-- Neutrals / Surfaces -->
+    <color name="pp_background">#F4F6FB</color>
+    <color name="pp_surface">#FFFFFF</color>
+    <color name="pp_surface_variant">#ECEFF6</color>
+    <color name="pp_text_primary">#1A1D2E</color>
+    <color name="pp_text_secondary">#6B7280</color>
+    <color name="pp_divider">#E5E7EB</color>
+    <color name="pp_hero_chip">#29FFFFFF</color>
+    <color name="pp_hero_track">#44FFFFFF</color>
+    <color name="pp_hero_text_muted">#D8E0FF</color>
+
+    <!-- Category Colors -->
+    <color name="cat_food">#FF6B6B</color>
+    <color name="cat_food_soft">#FFECEC</color>
+    <color name="cat_travel">#2979FF</color>
+    <color name="cat_travel_soft">#E8F1FF</color>
+    <color name="cat_books">#7C4DFF</color>
+    <color name="cat_books_soft">#F1ECFF</color>
+    <color name="cat_fun">#F59E0B</color>
+    <color name="cat_fun_soft">#FEF4E0</color>
+    <color name="cat_other">#00BFA6</color>
+    <color name="cat_other_soft">#E0F7F4</color>
 </resources>

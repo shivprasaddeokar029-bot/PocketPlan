@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="pp_screen_padding">18dp</dimen>
+    <dimen name="pp_card_radius">20dp</dimen>
+    <dimen name="pp_hero_radius">24dp</dimen>
+    <dimen name="pp_pill_radius">14dp</dimen>
+    <dimen name="pp_icon_badge">44dp</dimen>
+    <dimen name="pp_card_gap">12dp</dimen>
+    <dimen name="pp_section_gap">20dp</dimen>
+</resources>
