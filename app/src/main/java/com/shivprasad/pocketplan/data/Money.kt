@@ -9,6 +9,7 @@ import java.math.BigDecimal
 import java.text.DateFormatSymbols
 import java.util.Calendar
 import kotlin.math.abs
+import com.shivprasad.pocketplan.data.CATEGORIES
 
 val CATEGORIES = listOf(
     "Food",

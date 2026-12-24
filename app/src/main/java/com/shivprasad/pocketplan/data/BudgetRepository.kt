@@ -7,6 +7,9 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import java.util.Date
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 
 class BudgetRepository {
 
@@ -65,4 +68,57 @@ class BudgetRepository {
             .add(data)
             .addOnFailureListener(onError)
     }
+
+    fun expensesFlow(monthId: String): Flow<List<Expense>> =
+        callbackFlow {
+
+            val registration = userDoc()
+                .collection("expenses")
+                .whereEqualTo("monthId", monthId)
+                .addSnapshotListener { snap, error ->
+
+                    if (error != null) {
+                        close(error)
+                        return@addSnapshotListener
+                    }
+
+                    if (snap != null) {
+                        val list = snap.toObjects(
+                            Expense::class.java
+                        )
+
+                        trySend(
+                            list.sortedByDescending { it.date }
+                        )
+                    }
+                }
+
+            awaitClose {
+                registration.remove()
+            }
+        }
+
+    fun budgetFlow(monthId: String): Flow<MonthlyBudget?> =
+        callbackFlow {
+
+            val registration = userDoc()
+                .collection("monthlyBudgets")
+                .document(monthId)
+                .addSnapshotListener { snap, error ->
+
+                    if (error != null) {
+                        close(error)
+                        return@addSnapshotListener
+                    }
+
+                    // Null means no budget is set yet
+                    trySend(
+                        snap?.toObject(MonthlyBudget::class.java)
+                    )
+                }
+
+            awaitClose {
+                registration.remove()
+            }
+        }
 }
