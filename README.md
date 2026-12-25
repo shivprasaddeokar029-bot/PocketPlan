@@ -1,69 +1,156 @@
+# PocketPlan – Monthly Budget Tracker for Students
 
-# PocketPlan
+## About the Project
 
-Monthly Budget Tracker for Students (WoC 2026).
+PocketPlan is an Android application designed to help students manage their monthly expenses and budgets. It allows users to set spending limits, record daily expenses, and check how much money is left in each category.
 
-PocketPlan is an Android application that helps students
-manage their monthly budgets and track their expenses.
+The main aim of PocketPlan is to make expense tracking simple and help students understand their spending habits.
 
-## Done in Week 1
+## Features
 
-- Email and password registration and login using Firebase.
-- Monthly budget setup with category-wise limits.
-- Add expense form.
-- Save expenses to Cloud Firestore.
-- Firebase Firestore security rules.
-- Unit tests for money conversion.
+- **User Authentication:** Register and log in securely.
+- **Monthly Budget:** Set a budget for each month.
+- **Expense Tracking:** Add and manage daily expenses.
+- **Category-wise Budget:** Set separate spending limits for different categories.
+- **Dashboard:** View total budget, total expenses, and remaining balance.
+- **Spending Progress:** Track expenses using category-wise progress bars.
+- **Overspending Alert:** Identify categories where spending exceeds the budget.
+- **Month Navigation:** Move between previous and next months.
+- **Cloud Storage:** Store user budgets and expenses using Firebase.
 
-## Tech Stack
+## Expense Categories
 
-- Language: Kotlin
-- UI: XML with ViewBinding
-- Backend: Firebase
-- Authentication: Firebase Authentication
-- Database: Cloud Firestore
-- Firebase BoM: 35.3.0
-- Minimum SDK: 24
-- Testing: JUnit
+PocketPlan currently supports these categories:
 
-## How to Run
+- Food
+- Travel
+- Books
+- Fun
+- Other
 
-1. Clone this GitHub repository.
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Kotlin | Android application development |
+| XML | User interface design |
+| Android Studio | Development environment |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Cloud database |
+| Git | Version control |
+| GitHub | Source code management |
+
+## Project Structure
+
+```text
+PocketPlan/
+│
+├── app/
+│   └── src/
+│       ├── main/
+│       │   ├── java/
+│       │   │   └── com/shivprasad/pocketplan/
+│       │   │       ├── data/
+│       │   │       └── ui/
+│       │   └── res/
+│       │       └── layout/
+│       │
+│       └── test/
+│           └── java/
+│               └── com/shivprasad/pocketplan/
+│
+├── README.md
+└── build.gradle.kts
+```
+
+## Development Progress
+
+### Week 1 – Project Setup and Basic Features
+
+- Set up the Android Studio project.
+- Connected Firebase with the application.
+- Implemented user registration and login.
+- Started monthly budget management.
+- Created the expense entry functionality.
+- Worked on Firestore integration and security rules.
+- Performed initial testing.
+
+### Week 2 – Dashboard and Budget Management
+
+- Created data models for expenses and monthly budgets.
+- Implemented month and date helper functions.
+- Developed budget calculation logic.
+- Created repository and ViewModel components for dashboard data.
+- Designed the main dashboard.
+- Added category-wise spending progress bars.
+- Implemented overspending indicators.
+- Worked on previous and next month navigation.
+- Performed testing and bug fixing.
+
+## Current Dashboard
+
+The dashboard displays:
+
+- Total monthly budget.
+- Total expenses.
+- Remaining balance.
+- Category-wise spending.
+- Progress bars.
+- Overspending indicators.
+
+## Future Improvements
+
+- Improve the overall UI/UX with a more colourful design.
+- Add recurring expense management.
+- Add spending charts and monthly reports.
+- Improve budget editing for previous months.
+- Add more detailed spending insights.
+- Test the application on different Android devices.
+
+## How to Run the Project
+
+1. Download or clone this repository.
 2. Open the project in Android Studio.
-3. Create your own Firebase project.
-4. Register an Android app using the package name:
-   com.shivprasad.pocketplan
-5. Download your google-services.json file.
-6. Place it inside the app folder.
-7. Enable Email/Password authentication.
-8. Create a Cloud Firestore database.
-9. Publish the firestore.rules file.
-10. Build and run the application.
+3. Configure Firebase for the application using your own Firebase project.
+4. Complete the required Firebase configuration.
+5. Sync the Gradle files.
+6. Connect an Android device or start an emulator.
+7. Run the application.
+
+## Developer
+
+**Project Name:** PocketPlan
+
+**Package Name:** `com.shivprasad.pocketplan`
+
+**Platform:** Android
+
+**Language:** Kotlin
+
+**UI:** XML
+
+**Database:** Firebase Cloud Firestore
+
+---
+
+*PocketPlan – Making student expense management simple.*
 
 ## Screenshots
 
-### Login Screen
+### Login
 ![Login](screenshots/login.png)
 
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
 ### Budget Setup
-![Budget](screenshots/budget.png)
+![Budget Setup](screenshots/budget_setup.png)
 
 ### Add Expense
-![Add Expense](screenshots/add-expense.png)
+![Add Expense](screenshots/add_expense.png)
 
-### Firebase Firestore
-![Firebase](screenshots/firebase-expense.png)
+### Overspending Indicator
+![Overspending](screenshots/overspending.png)
 
-## Next - Week 2
-
-- Dashboard
-- Category-wise progress bars
-- Expense history
-- Month selector
-
-## AI Tools Used
-
-AI tools were used for project planning,
-understanding code and development assistance.
-All code and features should be reviewed and
-tested before submission.
+### Firebase Expense
+![Firebase Expense](screenshots/firebase_expense.png)
